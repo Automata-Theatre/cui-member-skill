@@ -1,5 +1,6 @@
 """
-清理 docs 目錄下所有非 .md 的檔案（例如 .mp3、.txt、.info.json 等），保留 .gitkeep 與 .keep。
+清理 docs 目錄下所有非 .md 的檔案（例如 .mp3、.txt、.info.json 等），保留 .gitkeep 與 .keep；
+並一併清理專案根目錄（不含子目錄）下誤下載的 .mp3 與 .mp4 檔案。
 
 預設僅列出對象檔案的數量與合計大小，不會刪除任何檔案；
 必須明確加上 --delete、--force 或 --yes 參數才會執行刪除。
@@ -17,11 +18,15 @@ import os
 import sys
 
 DOCS_DIR = "docs"
+ROOT_MEDIA_EXTS = (".mp3", ".mp4")
 
 
 def find_targets():
-    """遞迴搜尋 docs 目錄下非 .md 檔案，並保留 .gitkeep 與 .keep"""
+    """遞迴搜尋 docs 目錄下非 .md 檔案（保留 .gitkeep 與 .keep），以及根目錄下的 .mp3/.mp4"""
     targets = []
+    for entry in os.scandir("."):
+        if entry.is_file() and entry.name.lower().endswith(ROOT_MEDIA_EXTS):
+            targets.append(entry.name)
     for root, _dirs, files in os.walk(DOCS_DIR):
         for name in files:
             if name not in {".gitkeep", ".keep"} and not name.lower().endswith(".md"):
@@ -39,7 +44,7 @@ def human_size(num_bytes):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="清理 docs 目錄下的非 .md 檔案")
+    parser = argparse.ArgumentParser(description="清理 docs 目錄下的非 .md 檔案與根目錄下的 .mp3/.mp4")
     parser.add_argument("--list", action="store_true", help="列出所有對象檔案")
     parser.add_argument(
         "--delete", "--force", "--yes", dest="delete", action="store_true",

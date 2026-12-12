@@ -31,7 +31,7 @@
 | `/sync_gist` | Step 6: 將各分類最新的筆記自動同步至 GitHub Gist（維持單一最新檔案，清理舊檔） | （無） |
 | `/archive` | Step 7: 掃描 `./archive` 配下的 Git 專案並同步文件（安全起見需手動 Push） | （無） |
 | `/pull_from_archive`| Step 8: 從存檔提取（反向操作，將 archive 專案內容提取回本地端，僅限手動執行） | （無） |
-| `/clean_up [force/yes]` | 特殊任務: 統計 `docs/` 下非 `.md` 檔案的數量與合計大小（保留 `.gitkeep`、`.keep`）；`force` 或 `yes` 會略過確認並強制刪除，預設不刪除（僅限手動執行） | （選填）`force` / `yes` |
+| `/clean_up [force/yes]` | 特殊任務: 統計 `docs/` 下非 `.md` 檔案及專案根目錄下 `.mp3`／`.mp4` 的數量與合計大小（保留 `.gitkeep`、`.keep`）；`force` 或 `yes` 會略過確認並強制刪除，預設不刪除（僅限手動執行） | （選填）`force` / `yes` |
 | `/hit_rate` | 特殊任務: 計算兩位分析師的預言命中率（消耗較多 Context，僅限手動執行） 【Preview】 | （無） |
 | `/stock_eval` | 特殊任務: 以小翠 EP39「股價 = EPS × PE」框架並補強內部人/機構/經營陣容等視角，客觀評價指定公司/代碼（預設輸出 Gemini 提示詞，亦可由 Agent 分析；僅限手動執行） | 公司名稱或股票代碼 |
 
@@ -364,7 +364,7 @@ cui-member-skill/
 │   ├── transcribe.py          # 語音轉文字（支援 Local/OpenAI/Azure，自動判別 CPU/GPU）
 │   ├── sync_gist.py           # 同步 Gist 的腳本
 │   ├── sync_archive.py        # 本地 Git 專案同步（歸檔）腳本
-│   └── clean_up.py            # 清理 docs 下非 .md 檔案（預設僅統計，不刪除）
+│   └── clean_up.py            # 清理 docs 下非 .md 檔案與根目錄 .mp3/.mp4（預設僅統計，不刪除）
 ├── .agents/skills/            # Agent Skills（各指令提示詞，<name>/SKILL.md；Copilot / Antigravity / Codex 共用）
 │   ├── process/               # 一鍵總管排程
 │   ├── catch-up/              # 批次補齊未下載影片（依美東日期分組，僅限手動）
@@ -375,7 +375,7 @@ cui-member-skill/
 │   ├── hit-rate/              # 計算預言命中率 【Preview】
 │   ├── stock-eval/            # 個股客觀評價（Gemini 提示詞／Agent 分析）
 │   ├── sync-gist/ · archive/ · pull-from-archive/
-│   └── clean-up/              # 清理 docs 下非 .md 檔案（僅限手動）
+│   └── clean-up/              # 清理 docs 下非 .md 檔案與根目錄 .mp3/.mp4（僅限手動）
 ├── docs/                      # 輸出目錄（按影片類型/日期分類存放）
 └── cookies.txt                # Cookies 檔案（已在 Git 中忽略）
 ```
