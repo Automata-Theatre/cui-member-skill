@@ -14,7 +14,7 @@
 
 將以下指令直接貼給 AI Agent（如本聊天視窗），Agent 將自動完成對應步驟。
 
-> **GitHub Copilot 使用者請注意**：Copilot 依 `.github/skills/` 的技能名稱呼叫指令，請將底線 `_` 改為連字號 `-`（例如 `/catch_up` → `/catch-up`、`/sync_gist` → `/sync-gist`）。Antigravity 則照下表使用底線。
+> **請注意**：所有指令皆以 `.agents/skills/` 下的技能名稱（kebab-case）呼叫，請將底線 `_` 改為連字號 `-`（例如 `/catch_up` → `/catch-up`、`/sync_gist` → `/sync-gist`）。GitHub Copilot、Antigravity、Codex 等支援 Agent Skills 開放標準的 Agent 皆會自動讀取此目錄。
 
 | 指令 | 功能 | 必要輸入 |
 |------|------|----------|
@@ -277,10 +277,10 @@ uv run skills/transcribe.py "./docs/小翠時政財經/會員直播/20260717/aud
 ```
 
 **Step 4: 摘要與分析**
-依照 `.github/skills/summarize/SKILL.md` 的提示詞，讓 AI Agent 讀取 `.txt` 並生成 `summary.md` 報告。
+依照 `.agents/skills/summarize/SKILL.md` 的提示詞，讓 AI Agent 讀取 `.txt` 並生成 `summary.md` 報告。
 
 **Step 5: 觀點對比分析 (每日新聞綜述)**
-根據 `.github/skills/compare/SKILL.md` 的指示，AI Agent 會以「每日要聞」與「美投侃新聞」的最新摘要進行對比（週更的「會員直播」「美投講美股」不納入），並參考 4 天以內的前次／前前次綜述觀察趨勢，產生對比分析報告；若兩者皆無 2 天以內的更新或已輸出過，則略過。
+根據 `.agents/skills/compare/SKILL.md` 的指示，AI Agent 會以「每日要聞」與「美投侃新聞」的最新摘要進行對比（週更的「會員直播」「美投講美股」不納入），並參考 4 天以內的前次／前前次綜述觀察趨勢，產生對比分析報告；若兩者皆無 2 天以內的更新或已輸出過，則略過。
 
 **Step 6: 同步至 Gist (選擇性)**
 將各分類的最新分析報告與每日新聞綜述上傳至 Gist，自動覆蓋並清理舊檔以維持頁面整潔。
@@ -365,7 +365,7 @@ cui-member-skill/
 │   ├── sync_gist.py           # 同步 Gist 的腳本
 │   ├── sync_archive.py        # 本地 Git 專案同步（歸檔）腳本
 │   └── clean_up.py            # 清理 docs 下非 .md 檔案（預設僅統計，不刪除）
-├── .github/skills/            # GitHub Copilot Skills（各指令提示詞正本，<name>/SKILL.md）
+├── .agents/skills/            # Agent Skills（各指令提示詞，<name>/SKILL.md；Copilot / Antigravity / Codex 共用）
 │   ├── process/               # 一鍵總管排程
 │   ├── catch-up/              # 批次補齊未下載影片（依美東日期分組，僅限手動）
 │   ├── scan-cui/ · scan-meitou-news/ · scan-meitou-stock/
@@ -376,7 +376,6 @@ cui-member-skill/
 │   ├── stock-eval/            # 個股客觀評價（Gemini 提示詞／Agent 分析）
 │   ├── sync-gist/ · archive/ · pull-from-archive/
 │   └── clean-up/              # 清理 docs 下非 .md 檔案（僅限手動）
-├── .agent/workflows/          # Antigravity 工作流（以 #file: 載入 .github/skills/<name>/SKILL.md）
 ├── docs/                      # 輸出目錄（按影片類型/日期分類存放）
 └── cookies.txt                # Cookies 檔案（已在 Git 中忽略）
 ```

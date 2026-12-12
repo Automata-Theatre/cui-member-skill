@@ -149,11 +149,13 @@ temp/*
 *.mp3
 *.wav
 *.m4a
+*.mp4
 
 # Docs output (audio files are too large for git)
 docs/**/*.mp3
 docs/**/*.wav
 docs/**/*.m4a
+docs/**/*.mp4
 
 # Python
 __pycache__/
